@@ -108,6 +108,11 @@ h1 { font-size: clamp(38px, 5.6vw, 66px); font-weight: 850; letter-spacing: -.03
 .dl-alt[hidden] { display: none; }
 .dl-alt svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .dl-alt a { font-weight: 600; }
+.dl-help { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.dl-help a { font-weight: 600; }
+.faq details ol { margin: -6px 0 14px; padding: 0 20px 0 42px; color: var(--text-2); font-size: 15.5px; line-height: 1.65; }
+.faq details ol li { margin: 4px 0; }
+.faq details code { font-size: .92em; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.08); }
 
 .hero-stage { position: relative; }
 .hero-stage::before {

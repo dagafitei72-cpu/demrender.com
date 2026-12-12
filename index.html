@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=11">
+  <link rel="stylesheet" href="/assets/site.css?v=12">
   <link rel="stylesheet" href="/assets/fx.css?v=1">
   <script src="/assets/early.js?v=7"></script>
   <script type="application/ld+json">
@@ -90,6 +90,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
             Also for <a href="https://github.com/dagafitei72-cpu/demrender-releases/releases/latest" data-dl-alt>Linux (AppImage)</a><span data-alt-size></span>
           </p>
+          <p class="dl-help">Windows won’t open it? <a href="#faq-blocked">Here’s the fix</a></p>
         </div>
         <div class="hero-stage" data-reveal>
           <div class="player" id="heroPlayer">
@@ -455,6 +456,16 @@
           <details><summary>Windows says “Windows protected your PC” when I run the installer.</summary>
             <p>DemRender is new and its installer does not carry a code-signing certificate yet, so Windows SmartScreen may warn about it. Click <b>More info</b> and then
               <b>Run anyway</b>. Download DemRender only from this page or from our <a href="https://github.com/dagafitei72-cpu/demrender-releases/releases">GitHub releases</a>.</p></details>
+          <details id="faq-blocked"><summary>Windows says “An application control policy has blocked this file”.</summary>
+            <p>This comes from <b>Smart App Control</b>, a Windows 11 protection that is switched on for new installs of Windows and only lets signed apps start.
+              DemRender is new and not signed yet, so it is blocked even though it installed fine. To open it:</p>
+            <ol>
+              <li>Press <b>Windows + R</b>, type <code>windowsdefender://appbrowser</code> and press Enter.</li>
+              <li>Click <b>Smart App Control settings</b> and choose <b>Off</b>.</li>
+              <li>Start DemRender from the Start menu — there is no need to install it again.</li>
+            </ol>
+            <p>Your antivirus (Microsoft Defender) stays on. On some versions of Windows, Smart App Control can’t be switched back on afterwards without reinstalling Windows.
+              On a work computer the block may come from your company instead — ask your IT department.</p></details>
           <details><summary>Does it run on Linux? And on Mac?</summary>
             <p>Yes, on Linux: download the <b>AppImage</b>, allow it to run (right-click → Properties → Permissions → <i>Allow executing file as program</i>,
               or <code>chmod +x DemRender-*.AppImage</code>) and open it — nothing to install, and it updates itself just like the Windows version.
@@ -514,7 +525,7 @@
     </div>
   </dialog>
 
-  <script src="/assets/site.js?v=12"></script>
+  <script src="/assets/site.js?v=13"></script>
   <script src="/assets/fx.js?v=1"></script>
   <script src="/assets/count.js?v=1" defer></script>
 </body>

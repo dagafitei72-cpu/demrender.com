@@ -397,6 +397,17 @@
   var smooth = function (a, b, x) { var u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
   var easeOut = function (u) { return 1 - Math.pow(1 - u, 3); };
 
+  /* a link to one FAQ answer (#faq-blocked, #faq-plans) opens it */
+  function openFaq(id) {
+    var d = id && document.getElementById(id);
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#faq-"]');
+    if (a) openFaq(a.getAttribute('href').slice(1));
+  });
+  if (/^#faq-/.test(location.hash)) openFaq(location.hash.slice(1));
+
   /* FAQ answers slide open and shut (also without motion preferences it stays a normal <details>) */
   document.querySelectorAll('.faq details').forEach(function (d) {
     var s = d.querySelector('summary');
